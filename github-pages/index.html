@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091411">
+<title>Breeze Launcher — Minecraft Java Edition</title>
+<link rel="icon" href="logo.svg">
+<style>
+@font-face{font-family:Inter;src:url(inter_medium.ttf)}
+@font-face{font-family:Mont;src:url(montserrat_extrabold.ttf);font-weight:800}
+*{box-sizing:border-box}
+:root{--mint:#76ffcf;--edge:7vw;scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;background:#080f0e;color:#fff;font:16px Inter,Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer;transition:.2s}
+button{font:inherit;background:none;border:0;padding:0}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row,.brand,.btn,nav{display:flex;align-items:center;gap:12px}
+.row{justify-content:space-between}
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:max(720px,100svh);padding:0 var(--edge);overflow:hidden;background:#040c0c}
+.art,.hero:before{position:absolute;inset:0;height:100%;width:100%;z-index:-2}
+.art{object-fit:cover;object-position:54% center;left:9%;mask-image:linear-gradient(90deg,transparent,black 25%);}
+.hero:before{content:"";z-index:-1;background:linear-gradient(180deg,#030908d9,transparent 23%,transparent 65%,#040b0be8),linear-gradient(90deg,#040c0cfa,#06110fee 16%,#05100ee0 27%,#05100e95 40%,transparent 61%)}
+header{height:102px;border-bottom:1px solid #ffffff24;position:relative}
+.brand{font:800 26px Mont;letter-spacing:-1.2px;gap:8px}
+.brand img{width:46px;height:46px;margin-left:-6px}
+nav{gap:clamp(22px,3vw,55px);font-size:15px;color:#ffffffcc}
+nav a{position:relative;padding:12px 0}
+nav a:hover,summary:hover,.scroll:hover{color:var(--mint)}
+nav a:first-child{color:white}
+nav a:first-child:after{content:"";position:absolute;bottom:1px;height:2px;background:var(--mint);left:28%;right:28%;box-shadow:0 0 10px #76ffcfaa}
+.btn{justify-content:center;padding:0 26px;border-radius:14px;height:62px;background:#14221f99;backdrop-filter:blur(12px);border:1px solid #ffffff45;font-weight:bold}
+.btn:hover{background:#ffffff26;border-color:white;transform:translateY(-2px)}
+.btn.small{height:44px;font-size:14px;padding:0 20px;border-radius:12px}
+.primary,.primary:hover{background:var(--mint);color:#05231b;box-shadow:0 7px 36px #35ffc32e;border-color:transparent}
+.primary:hover{background:#acffe3}
+.copy{margin:auto 0;padding:55px 0}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--mint);text-transform:uppercase;letter-spacing:2.4px;font-size:12px;font-weight:bold}
+h1,h2,h3{font-family:Mont,Arial,sans-serif;font-weight:800}
+h1{font-size:clamp(78px,min(7.7vw,13vh),150px);line-height:.98;letter-spacing:-.062em;margin:22px 0 24px -.045em}
+h1 span{display:block;color:var(--mint);background:linear-gradient(110deg,#b0ffe0,#51efc6 78%);width:fit-content;background-clip:text;-webkit-text-fill-color:transparent}
+p{color:#becbc7;line-height:1.65;margin:0}
+.copy p{color:#e0e7e4;font-size:clamp(17px,1.3vw,22px);max-width:26em;text-wrap:balance}
+.actions{display:flex;gap:14px;margin-top:34px}
+.bottom{padding:0 0 40px}
+.scroll{display:flex;align-items:center;gap:11px;color:#c3ceca;font-size:14px}
+.scroll svg{height:26px;width:24px}
+#menu{display:none}
+section:not(.hero),footer{margin:0 var(--edge);padding:90px 0;border-top:1px solid #ffffff1f}
+h2{font-size:clamp(32px,4vw,68px);letter-spacing:-.05em;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5vw}
+.grid svg{color:var(--mint);width:32px;height:32px}
+h3{font-size:21px;margin:20px 0 10px;letter-spacing:-.03em}
+.start{background:radial-gradient(ellipse at 75% 90%,#14352c,transparent 70%),#091412}
+ol{padding-left:23px;max-width:510px;line-height:1.65}
+li{padding:0 0 18px 10px}
+li::marker{color:var(--mint)}
+.start a{width:fit-content;margin-top:14px}
+details{border-top:1px solid #ffffff26}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:19px;padding:24px 0}
+summary:after{content:"+";color:var(--mint);font-size:26px}
+details[open] summary:after{content:"−"}
+details p{max-width:720px;padding-bottom:25px}
+footer{padding:32px 0}small{color:#abbcb7}
+@media(max-width:1000px){
+:root{--edge:5vw}nav{gap:18px;font-size:14px}.btn{padding:0 18px;font-size:15px}.copy p{max-width:390px}.art{object-position:60% center}.hero:before{background:linear-gradient(180deg,#020908ce,transparent 30%,#03090888),linear-gradient(90deg,#040c0c 5%,#040c0ca1 46%,transparent 76%)}}
+@media(max-width:800px){
+header{height:74px;z-index:2}.brand{font-size:22px}.brand img{width:38px;height:38px}
+nav{display:none;position:absolute;top:100%;left:0;right:0;padding:16px;border-radius:14px;background:#0b1917;box-shadow:0 12px 24px #0007}
+nav.open{display:grid;gap:0}nav a:first-child:after{display:none}
+#menu{display:grid;place-items:center;width:38px;height:40px}.small.btn{margin-left:auto;height:38px;padding:0 12px;font-size:13px}
+.grid{grid-template-columns:1fr;gap:36px}
+section:not(.hero){padding:55px 0}footer{flex-wrap:wrap}
+.hero{min-height:max(790px,100svh)}.art{left:0;height:61%;object-position:68% center;mask-image:linear-gradient(black 63%,transparent)}
+.hero:before{background:linear-gradient(#040c0ce0,transparent 20%,transparent 32%,#040c0c 58%)}
+.copy{margin:auto 0 0;padding:300px 0 36px}.copy p{font-size:16px}h1{font-size:clamp(56px,13.7vw,80px);margin:16px 0}.eyebrow{font-size:10px}
+.actions{margin-top:24px;gap:8px;flex-wrap:wrap}.actions a{height:52px;padding:0 14px;font-size:14px;gap:8px}.bottom{padding-bottom:24px}.scroll{font-size:13px}
+}
+@media(max-width:510px){.actions{display:grid}.copy{padding-top:265px}.hero{min-height:100svh}.art{height:51%;object-position:68% center}.hero:before{background:linear-gradient(#040c0ce0,transparent 18%,transparent 29%,#040c0c 50%)}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 4l8-1v8H2zm10-1.3L22 1v10H12zM2 13h8v8l-8-1zm10 0h10v10l-10-1.7z"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3"/></symbol>
+</svg>
+<main>
+<section class="hero" id="home">
+<img class="art" src="garden.png" alt="" fetchpriority="high">
+<header class="row">
+<a class="brand" href="#home"><img src="logo.svg" alt="">Breeze</a>
+<nav id="links"><a href="#home">Главная</a><a href="#features">Возможности</a><a href="#install">Установка</a><a href="#faq">FAQ</a></nav>
+<a class="btn small" href="Breeze-Launcher.exe" download><svg><use href="#down"/></svg>Скачать</a>
+<button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</header>
+<div class="copy">
+<div class="eyebrow"><svg><use href="#cube"/></svg>Minecraft Java Edition</div>
+<h1>Breeze <span>Launcher</span></h1>
+<p>Запускай Minecraft с готовыми визуальными эффектами, шейдерами и своим набором модов.</p>
+<div class="actions">
+<a class="btn primary" href="Breeze-Launcher.exe" download><svg><use href="#win"/></svg>Скачать для Windows</a>
+<a class="btn" href="#install"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Как установить</a>
+</div></div>
+<div class="row bottom"><a class="scroll" href="#features" aria-label="Узнать больше"><svg viewBox="0 0 24 28"><rect x="4" y="1" width="16" height="26" rx="8"/><path d="M12 7v5" stroke="#76ffcf"/></svg>Узнать больше</a>
+</div></section>
+<section id="features"><h2>Возможности</h2>
+<div class="grid">
+<article><svg viewBox="0 0 24 24"><path d="m10 3 2.4 7.6L20 13l-7.6 2.4L10 23l-2.4-7.6L0 13l7.6-2.4ZM19 1v6m-3-3h6"/></svg><h3>Breeze Visuals</h3><p>Настраивай цвет интерфейса, следы движения и эффекты прыжков. Включай только то, что хочешь видеть в игре.</p></article>
+<article><svg><use href="#cube"/></svg><h3>Выбор версии</h3><p>Переключайся между релизами и снапшотами Minecraft. Для собственной сборки модов выбери чистый Fabric.</p></article>
+<article><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><h3>Шейдеры и графика</h3><p>В профиль BreezeVisuals 1.21.11 уже входят Iris и Sodium. Добавь любимый шейдерпак и настрой графику под свой ПК.</p></article>
+</div>
+</section>
+<div class="start"><section id="install"><h2>Как начать играть</h2><ol>
+<li>Скачай Breeze Launcher для Windows и открой файл Breeze-Launcher.exe. Установка не требуется.</li>
+<li>Войди в аккаунт Microsoft и выбери профиль игры. Для встроенных эффектов подойдёт BreezeVisuals 1.21.11.</li>
+<li>Нажми «Играть». При первом запуске дождись загрузки файлов Minecraft.</li></ol>
+<a class="btn primary" href="Breeze-Launcher.exe" download><svg><use href="#down"/></svg>Скачать · 115 МБ</a></section></div>
+<section id="faq"><h2>Частые вопросы</h2>
+<details><summary>На каких системах работает лаунчер?</summary><p>Здесь доступна сборка для Windows. Версий для macOS, Linux и телефонов на сайте нет.</p></details>
+<details><summary>Можно ли играть без интернета?</summary><p>Да, если нужная версия игры и её файлы уже загружены. Для первой загрузки и игры на сетевых серверах понадобится интернет.</p></details>
+<details><summary>Нужно ли отдельно скачивать Breeze Visuals?</summary><p>Нет. Выбери профиль BreezeVisuals 1.21.11. При запуске лаунчер сам добавит мод в папку mods.</p></details>
+<details><summary>Где лежат файлы игры?</summary><p>Нажми Win + R, введи <code>%APPDATA%\.breezelauncher</code> и нажми Enter.</p></details>
+</section></main>
+<footer class="row"><a class="brand" href="#home"><img alt="" src="logo.svg">Breeze</a><small>Независимый проект. Не связан с Mojang или Microsoft.</small><a href="#home">Наверх ↑</a></footer>
+<script>
+if(location.hostname.endsWith('.github.io')){
+ const owner=location.hostname.split('.')[0];
+ const repo=location.pathname.split('/')[1];
+ document.querySelectorAll('a[download]').forEach(a=>{
+ a.href='https://github.com/'+owner+'/'+repo+'/releases/latest/download/Breeze-Launcher.exe';
+ });
+}
+const menu=document.querySelector('#menu'),links=document.querySelector('nav');
+function toggle(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!links.classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+</script>
+</body></html>
+
+
+
+

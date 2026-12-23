@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 840" width="840" height="840" role="img" aria-labelledby="title">
+  <title id="title">Breeze Visuals</title>
+  <defs>
+    <linearGradient id="wind" x1="360" y1="50" x2="230" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".31" stop-color="#ccffed"/>
+      <stop offset=".98" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="gust" x1="132" y1="449" x2="428" y2="784" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#93fff5"/>
+      <stop offset=".52" stop-color="#50f5be"/>
+      <stop offset="1" stop-color="#69f8ea"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#wind)" d="M397 62
+    C451 116 501 106 574 159
+    C671 230 727 327 727 439
+    C727 619 588 761 421 761
+    C271 761 143 642 143 510
+    C143 394 243 295 353 295
+    C429 295 487 348 487 416
+    C487 487 416 528 371 486
+    C413 501 447 464 447 428
+    C447 388 406 361 363 361
+    C287 361 223 433 223 510
+    C223 600 321 677 421 677
+    C539 677 633 567 633 424
+    C633 334 599 253 533 193
+    C481 145 431 123 397 62Z"/>
+  <path fill="url(#gust)" d="M132 449
+    C74 594 217 758 428 783
+    C202 781 55 620 132 449Z"/>
+</svg>
